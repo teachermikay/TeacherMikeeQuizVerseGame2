@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>QUIZVERSE — The Ultimate Classroom Battle</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2a1659" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style id="qv-safe-scaling-override">
+    /* Unlock scrolling & occupy FULL SCREEN width on ALL devices */
+    html,
+    body {
+      position: static !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      height: auto !important;
+      min-height: 100dvh !important;
+      width: 100% !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+
+    /* Full-width Teacher Dashboard (removes unused side margins) */
+    .app-container {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0.75rem clamp(0.75rem, 2vw, 2rem) 2.5rem !important;
+      height: auto !important;
+      overflow: visible !important;
+      box-sizing: border-box !important;
+    }
+
+    #teacher-view,
+    .tab-panel,
+    .dash-nav {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    /* Student Join & Waiting Room: centered, scrollable, never locked */
+    #student-view,
+    #student-join-form,
+    #student-waiting-room {
+      width: 100% !important;
+      max-width: 680px !important;
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      margin: 0 auto 1.5rem !important;
+      box-sizing: border-box !important;
+    }
+
+    #student-avatar-grid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)) !important;
+      gap: 0.45rem !important;
+      width: 100% !important;
+      max-height: none !important;
+      overflow: visible !important;
+      margin: 0.65rem 0 1rem !important;
+      box-sizing: border-box !important;
+    }
+
+    #student-avatar-grid .avatar-btn {
+      width: 100% !important;
+      aspect-ratio: 1 / 1 !important;
+      min-height: 48px !important;
+      padding: 0.2rem !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    #student-avatar-grid .avatar-emoji-big {
+      font-size: clamp(1.4rem, 5vw, 2rem) !important;
+      line-height: 1 !important;
+    }
+
+    #btn-student-join {
+      display: block !important;
+      width: 100% !important;
+      min-height: 52px !important;
+      padding: 0.85rem 1rem !important;
+      font-size: 1.1rem !important;
+      margin-top: 0.5rem !important;
+      position: relative !important;
+      z-index: 5 !important;
+    }
+
+    /* Live Student Question: NEVER crop the top question area (counter, timer, text, image) */
+    body.student-live-fullscreen #student-live-question {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      max-width: 100vw !important;
+      max-height: 100dvh !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      z-index: 9000 !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      -webkit-overflow-scrolling: touch !important;
+      overscroll-behavior: contain !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      align-items: stretch !important;
+      gap: 0.75rem !important;
+      padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)) !important;
+      scroll-padding-top: max(1rem, env(safe-area-inset-top)) !important;
+      background: linear-gradient(160deg, #1b0f3f 0%, #2a1659 55%, #160c33 100%) !important;
+      border: none !important;
+      box-sizing: border-box !important;
+    }
+
+    body.student-live-fullscreen #student-live-question > * {
+      flex-shrink: 0 !important;
+      min-height: 0 !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    body.student-live-fullscreen #student-live-question > div:first-child {
+      overflow: visible !important;
+      height: auto !important;
+      padding-top: 0.15rem !important;
+    }
+
+    body.student-live-fullscreen #student-live-question h3 {
+      overflow-wrap: break-word !important;
+      word-break: break-word !important;
+      white-space: normal !important;
+      line-height: 1.3 !important;
+      font-size: clamp(1.05rem, 3.8vw, 1.55rem) !important;
+      margin: 0.25rem 0 0.5rem !important;
+    }
+
+    body.student-live-fullscreen #student-live-question > div:first-child img {
+      max-height: clamp(110px, 24vh, 220px) !important;
+      width: auto !important;
+      max-width: 100% !important;
+      height: auto !important;
+      object-fit: contain !important;
+      display: block !important;
+      margin: 0.35rem auto !important;
+    }
+
+    body.student-live-fullscreen #student-live-question .qe-choices-grid {
+      flex: 0 0 auto !important;
+      align-content: start !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Pure CSS Fantasy Arena Background -->
+  <div class="arena-bg" aria-hidden="true">
+    <div class="qv-light-rays"></div>
+    <div class="magic-portal"></div>
+    <div class="qv-floating-assets">
+      <img src="ASSETS/crystal-cyan.svg" class="qv-float-crystal c-left" alt="" />
+      <img src="ASSETS/crystal-cyan.svg" class="qv-float-crystal c-right" alt="" />
+    </div>
+    <div class="stars-layer"></div>
+    <div class="crystal c1"></div>
+    <div class="crystal c2"></div>
+    <div class="crystal c3"></div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="top-bar">
+    <div class="brand-wrap">
+      <svg class="brand-crest" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M32 4L56 16V34C56 48 45 56 32 60C19 56 8 48 8 34V16L32 4Z" fill="#2A1659" stroke="#FFD94A" stroke-width="3"/>
+        <path d="M18 38L23 22L32 30L41 22L46 38H18Z" fill="#FFD94A"/>
+        <circle cx="32" cy="18" r="4" fill="#48E5FF"/>
+      </svg>
+      <div>
+        <div class="brand-title">QUIZVERSE</div>
+        <div class="brand-subtitle">The Ultimate Classroom Battle</div>
+      </div>
+    </div>
+
+    <div class="status-pills">
+      <span id="conn-status" class="pill">● Connecting...</span>
+      <span class="pill">No Sign-In Needed</span>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- Quick View Switcher -->
+    <div class="view-switch">
+      <button id="btn-view-teacher" class="btn btn-gold">👑 Teacher Dashboard</button>
+      <button id="btn-view-student" class="btn btn-outline">🎮 Student Join Screen</button>
+    </div>
+
+    <!-- TEACHER DASHBOARD -->
+    <section id="teacher-view">
+      <div class="arena-card hero-banner">
+        <h1 class="hero-logo-big">QUIZVERSE</h1>
+        <p class="hero-tagline">THINK FAST. PLAY SMART. CLAIM THE CROWN!</p>
+        <p class="hero-credit">Created by Teacher Mikee</p>
+        <div class="qv-hero-mascots">
+          <img src="ASSETS/mascot-dragon.svg" class="qv-mascot m1" alt="Dragon Mascot" />
+          <img src="ASSETS/mascot-phoenix.svg" class="qv-mascot m2" alt="Phoenix Mascot" />
+          <img src="ASSETS/mascot-unicorn.svg" class="qv-mascot m3" alt="Unicorn Mascot" />
+        </div>
+        <div class="symbols-strip">
+          <span class="symbol-badge sym-star">★</span>
+          <span class="symbol-badge sym-diamond">◆</span>
+          <span class="symbol-badge sym-lightning">⚡</span>
+          <span class="symbol-badge sym-moon">☾</span>
+        </div>
+      </div>
+
+      <!-- 5 Required Teacher Sections -->
+      <nav class="dash-nav" aria-label="Teacher Dashboard Sections">
+        <button class="dash-tab" data-tab="quiz">📝 Quiz Creator / Import</button>
+        <button class="dash-tab active" data-tab="arena">⚔️ Game Arena</button>
+        <button class="dash-tab" data-tab="settings">⚙️ Game Settings</button>
+        <button class="dash-tab" data-tab="players">🐉 Player &amp; Avatar</button>
+        <button class="dash-tab" data-tab="results">🏆 Current Results</button>
+      </nav>
+
+      <!-- Tab 1: Quiz Creator / Import -->
+      <div id="panel-quiz" class="arena-card tab-panel hidden">
+        <h2 class="section-title">Quiz Creator &amp; Local Import</h2>
+        <p class="section-desc">
+          Quizzes stay 100% on your device—nothing is uploaded to Supabase. Export a portable package to move quizzes and images between devices.
+        </p>
+        <div id="quiz-editor-root"></div>
+      </div>
+
+      <!-- Tab 2: Game Arena -->
+      <div id="panel-arena" class="arena-card tab-panel">
+        <h2 class="section-title">Launch a Temporary Game Arena</h2>
+        <p class="section-desc">
+          Create a fresh game session for your class. No account required—temporary data is deleted when you click <strong>END GAME</strong>.
+        </p>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="class-label-input">Class Label (Optional, temporary only)</label>
+            <input id="class-label-input" type="text" placeholder="e.g., 5A, Grade 3, 6B" maxlength="30" />
+          </div>
+          <div class="field">
+            <label for="game-mode-select">Game Mode</label>
+            <select id="game-mode-select">
+              <option value="classic">Mode 1: Classic Championship</option>
+              <option value="survival">Mode 2: Survival Challenge</option>
+              <option value="hybrid">Mode 3: Hybrid Team Battle</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-create-session" class="btn btn-primary">✨ Create New Game Session</button>
+        </div>
+
+        <div id="active-session-box" class="code-box hidden">
+          <div class="grid-2" style="align-items:center;">
+            <div>
+              <div>JOIN WITH GAME CODE:</div>
+              <div id="active-code-display" class="code-value">------</div>
+              <div class="action-row" style="justify-content:center;">
+                <button id="btn-start-game" class="btn btn-gold">▶ Start Game</button>
+                <button id="btn-open-remote" class="btn btn-primary">📱 Pair Teacher Remote</button>
+                <button id="btn-enlarge-qr" class="btn btn-outline">🔍 Enlarge QR</button>
+                <button id="btn-toggle-late-join" class="btn btn-outline">🟢 Late Join: ON</button>
+                <button id="btn-end-session" class="btn btn-danger">🛑 END GAME</button>
+              </div>
+            </div>
+            <div id="teacher-qr-box" style="text-align:center;"></div>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--card-border); margin:1.2rem 0;" />
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <strong style="color:var(--cyan); font-size:1.1rem;">Connected Players: <span id="lobby-player-count">0</span></strong>
+          </div>
+          <div id="teacher-player-list" class="lobby-grid">
+            <p style="color:var(--text-muted); grid-column:1/-1; text-align:center;">Waiting for students to join...</p>
+          </div>
+        </div>
+
+        <p id="session-message" class="section-desc" style="margin-top: 1rem; margin-bottom: 0;"></p>
+      </div>
+
+      <!-- Tab 3: Game Settings & Power-Ups -->
+      <div id="panel-settings" class="arena-card tab-panel hidden">
+        <h2 class="section-title">Game Settings &amp; Power-Ups</h2>
+        <p class="section-desc">
+          Power-ups reset automatically at the end of every game. They affect game points only—never academic correctness or accuracy.
+        </p>
+        <div id="powerup-catalog-box"></div>
+      </div>
+
+      <!-- Tab 4: Player, Avatar & Smart Team Maker -->
+      <div id="panel-players" class="arena-card tab-panel hidden">
+        <h2 class="section-title">Smart Team Maker (Hybrid Team Battle)</h2>
+        <p class="section-desc">
+          Evenly distribute connected players into teams. <strong>👑</strong> = Collaborative-Round Captain &nbsp;|&nbsp; <strong>⚡</strong> = Team Power-Up Captain.
+        </p>
+        <div class="action-row" style="align-items:flex-end; margin-bottom:1rem;">
+          <div class="field" style="margin-bottom:0; max-width:180px;">
+            <label for="team-count-input">Number of Teams</label>
+            <input id="team-count-input" type="number" min="2" max="6" value="2" />
+          </div>
+          <button id="btn-generate-teams" class="btn btn-gold">⚖️ Auto-Balance Teams</button>
+        </div>
+        <div id="teams-board">
+          <p style="color:var(--text-muted);">No teams generated yet. Create a game session and wait for players to join.</p>
+        </div>
+      </div>
+
+      <!-- Tab 5: Current Game Results -->
+      <div id="panel-results" class="arena-card tab-panel hidden">
+        <h2 class="section-title">Current Game Results</h2>
+        <p class="section-desc">
+          When the game ends, final rankings appear here so you can photograph them. Zero permanent reports are saved.
+        </p>
+      </div>
+    </section>
+
+    <!-- STUDENT JOIN SCREEN -->
+    <section id="student-view" class="hidden">
+      <div id="student-join-form" class="arena-card" style="max-width: 580px; margin: 0 auto; text-align: center;">
+        <h2 class="hero-logo-big" style="font-size: clamp(1.8rem, 4vw, 2.8rem);">JOIN BATTLE</h2>
+        <p class="section-desc">Enter the 6-character game code from the smartboard, your Student ID, and pick your avatar.</p>
+        <div class="field" style="text-align: left;">
+          <label for="student-code-input">Game Code</label>
+          <input id="student-code-input" type="text" placeholder="e.g., K7M4P2" maxlength="6" style="text-transform: uppercase; text-align: center; letter-spacing: 0.15em; font-size: 1.3rem;" />
+        </div>
+        <div class="field" style="text-align: left;">
+          <label for="student-id-input">Student ID</label>
+          <input id="student-id-input" type="text" placeholder="e.g., 5A12" maxlength="16" style="text-transform: uppercase;" />
+        </div>
+        <div style="text-align:left; font-weight:700; color:var(--cyan); font-size:0.95rem;">Choose Your Character</div>
+        <div id="student-avatar-grid" class="avatar-grid"></div>
+        <button id="btn-student-join" class="btn btn-primary" style="width: 100%;">🚀 Join Live Lobby</button>
+        <p id="student-join-msg" class="section-desc" style="margin-top:0.8rem; margin-bottom:0;"></p>
+      </div>
+
+      <div id="student-waiting-room" class="arena-card hidden" style="max-width: 560px; margin: 0 auto; text-align: center;">
+        <div id="waiting-avatar" style="font-size: 4.5rem;">🐉</div>
+        <h2 class="section-title" style="margin-bottom:0.2rem;">You're In, <span id="waiting-student-id"></span>!</h2>
+        <p class="section-desc">Game Code: <strong id="waiting-game-code" style="color:var(--gold);"></strong> — Waiting for Teacher Mikee to start...</p>
+        <div class="field" style="text-align:left;">
+          <label for="edit-student-id-input">Edit Student ID (Before game starts)</label>
+          <input id="edit-student-id-input" type="text" maxlength="16" style="text-transform: uppercase;" />
+        </div>
+        <div class="action-row" style="justify-content:center;">
+          <button id="btn-student-update" class="btn btn-gold">💾 Update Profile</button>
+          <button id="btn-student-leave" class="btn btn-outline">Leave Lobby</button>
+        </div>
+        <p id="student-edit-msg" class="section-desc" style="margin-top:0.75rem; margin-bottom:0;"></p>
+      </div>
+
+      <!-- Student Live Question Card -->
+      <div id="student-live-question" class="arena-card hidden" style="max-width: 680px; margin: 0 auto;"></div>
+    </section>
+
+    <!-- WIRELESS TEACHER REMOTE VIEW -->
+    <section id="teacher-remote-view" class="hidden">
+      <div class="arena-card" style="max-width: 480px; margin: 0 auto; text-align: center;">
+        <h2 class="section-title">📱 Teacher Remote</h2>
+        <p id="remote-status-msg" class="section-desc">Connecting to smartboard...</p>
+        <div style="display:flex; flex-direction:column; gap:0.75rem; margin-top:1rem;">
+          <button id="rm-start"  class="btn btn-gold"    style="width:100%;">▶ Start Game</button>
+          <button id="rm-lock"   class="btn btn-outline" style="width:100%;">🔒 Close Question</button>
+          <button id="rm-reveal" class="btn btn-primary" style="width:100%;">✨ Reveal Answer</button>
+          <button id="rm-exp"    class="btn btn-outline" style="width:100%;">💡 Show Explanation</button>
+          <button id="rm-next"   class="btn btn-gold"    style="width:100%;">➡ Next Question</button>
+          <button id="rm-end"    class="btn btn-danger"  style="width:100%;">🛑 END GAME</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SEPARATE POP-UP GAME SCREEN OVERLAY (NOT a separate browser tab) -->
+  <div id="game-screen-overlay" class="game-overlay hidden">
+    <header class="gs-header">
+      <div style="display:flex; align-items:center; gap:0.7rem;">
+        <strong style="color:var(--gold); font-size:1.15em;">⚔️ QUIZVERSE LIVE</strong>
+        <span id="gs-q-counter" class="pill" style="border-color:var(--gold); color:var(--gold);">Q 1 / 1</span>
+      </div>
+      <div class="gs-header-actions">
+        <button type="button" class="btn btn-outline" id="gs-btn-student-qr">📲 Join QR</button>
+        <button type="button" class="btn btn-outline" id="gs-btn-remote-qr">📱 Remote QR</button>
+        <button type="button" class="btn btn-outline" id="gs-btn-stats">📊 Stats</button>
+        <button type="button" class="btn btn-outline" id="gs-btn-fullscreen">⛶ Full Screen</button>
+        <button type="button" class="btn btn-outline" id="gs-btn-back-dash">← Dashboard</button>
+        <button type="button" class="btn btn-danger" id="gs-btn-end-game" onclick="(function(){ var ov=document.getElementById('game-screen-overlay'); if(ov){ ov.classList.add('hidden'); ov.classList.remove('is-fullscreen'); ov.style.display='none'; } document.body.style.overflow=''; document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.add('hidden'); }); document.querySelectorAll('.dash-tab').forEach(function(t){ t.classList.remove('active'); }); document.getElementById('teacher-view')?.classList.remove('hidden'); document.querySelector('.dash-tab[data-tab=&quot;results&quot;]')?.classList.add('active'); document.getElementById('panel-results')?.classList.remove('hidden'); if(typeof window.teacherShowFinalLeaderboard==='function') window.teacherShowFinalLeaderboard(); })()">🛑 End Game</button>
+      </div>
+    </header>
+
+    <div class="gs-body">
+      <div id="gs-question-main"></div>
+      <aside class="arena-card gs-sidebar">
+        <h3 style="color:var(--gold); font-size:1.05em; margin-bottom:0.2rem;">🏆 Live Leaderboard</h3>
+        <div id="gs-answered-summary" style="font-size:0.85em; margin-bottom:0.4rem;"></div>
+        <div id="gs-live-leaderboard" style="display:flex; flex-direction:column; gap:0.55rem;"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Round-by-Round Stats Modal -->
+  <div id="stats-modal" class="qr-modal-backdrop hidden">
+    <div class="arena-card" style="width:min(880px, 95vw); max-height:85vh; overflow-y:auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+        <h2 class="section-title" style="margin:0;">📊 Round-by-Round Stats</h2>
+        <button id="btn-close-stats" class="btn btn-gold">Close</button>
+      </div>
+      <div id="stats-table-box"></div>
+    </div>
+  </div>
+
+  <!-- Enlarged Student QR Code Modal -->
+  <div id="qr-modal" class="qr-modal-backdrop hidden">
+    <div class="arena-card qr-modal-card">
+      <h2 class="section-title">Scan to Join QUIZVERSE</h2>
+      <div id="enlarged-qr-box" style="margin:1rem 0;"></div>
+      <button id="btn-close-qr" class="btn btn-gold">Close</button>
+    </div>
+  </div>
+
+  <!-- Private Teacher Remote QR Code Modal -->
+  <div id="remote-qr-modal" class="qr-modal-backdrop hidden">
+    <div class="arena-card qr-modal-card">
+      <h2 class="section-title">📱 Pair Teacher Remote</h2>
+      <div id="remote-qr-box" style="margin:1rem 0;"></div>
+      <button id="btn-close-remote" class="btn btn-gold">Close</button>
+    </div>
+  </div>
+
+  <!-- Supabase JS Library (Free CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/quiz-editor.js"></script>
+  <script src="js/lobby.js?v=12?v=11"></script>
+  <script src="js/game-engine.js?v=12?v=11"></script>
+  <script src="js/team-powerups.js"></script>
+  <script src="js/results.js?v=12"></script>
+  <script src="js/audio-fx.js?v=12"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+/* QUIZVERSE — Responsive Scaling (Smartboard, Desktop, iPad, Phone) */
+
+/* Extra-large Smartboards */
+@media (min-width: 1400px) {
+  .app-container {
+    width: min(1600px, 94vw);
+  }
+  .btn {
+    padding: 0.95rem 1.7rem;
+    font-size: 1.15rem;
+  }
+  .dash-tab {
+    padding: 1.05rem 0.8rem;
+    font-size: 1.08rem;
+  }
+}
+
+/* Tablets / iPads */
+@media (max-width: 960px) {
+  .dash-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile Phones */
+@media (max-width: 600px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.8rem 1rem;
+  }
+  .dash-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .action-row .btn {
+    width: 100%;
+  }
+  .app-container {
+    width: 94vw;
+    padding-top: 1rem;
+  }
+}

@@ -1,0 +1,407 @@
+/* ==========================================================================
+   QUIZVERSE — Premium Fantasy Animation, Responsive & Accessibility System
+   Lightweight GPU-accelerated animations + Calm Mode + Reduced Motion
+   ========================================================================== */
+
+/* ---------- 1. Global Scaling & Scroll Safety ---------- */
+html, body {
+  position: static !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  height: auto !important;
+  min-height: 100dvh !important;
+  width: 100% !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.app-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0.75rem clamp(0.75rem, 2.2vw, 2.25rem) 2.5rem !important;
+  height: auto !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+#teacher-view, .tab-panel, .dash-nav {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#student-view, #student-join-form, #student-waiting-room {
+  width: 100% !important;
+  max-width: 680px !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 0 auto 1.5rem !important;
+  box-sizing: border-box !important;
+}
+
+#student-avatar-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)) !important;
+  gap: 0.45rem !important;
+  width: 100% !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 0.65rem 0 1rem !important;
+}
+
+#student-avatar-grid .avatar-btn {
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  min-height: 48px !important;
+  padding: 0.2rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+#student-avatar-grid .avatar-btn:hover {
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 6px 18px rgba(72, 229, 255, 0.45);
+}
+
+#student-avatar-grid .avatar-btn.selected {
+  transform: scale(1.1);
+  box-shadow: 0 0 22px rgba(255, 217, 74, 0.7);
+}
+
+#btn-student-join {
+  display: block !important;
+  width: 100% !important;
+  min-height: 52px !important;
+  padding: 0.85rem 1rem !important;
+  font-size: 1.1rem !important;
+  margin-top: 0.5rem !important;
+  position: relative !important;
+  z-index: 5 !important;
+}
+
+/* ---------- 2. Non-Cropping Student Live Question ---------- */
+body.student-live-fullscreen #student-live-question {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: 100vw !important;
+  max-height: 100dvh !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  z-index: 9000 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  gap: 0.75rem !important;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)) !important;
+  scroll-padding-top: max(1rem, env(safe-area-inset-top)) !important;
+  background: linear-gradient(160deg, #1b0f3f 0%, #2a1659 55%, #160c33 100%) !important;
+  border: none !important;
+  box-sizing: border-box !important;
+}
+
+body.student-live-fullscreen #student-live-question > * {
+  flex-shrink: 0 !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+body.student-live-fullscreen #student-live-question > div:first-child {
+  overflow: visible !important;
+  height: auto !important;
+  padding-top: 0.15rem !important;
+}
+
+body.student-live-fullscreen #student-live-question h3 {
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+  white-space: normal !important;
+  line-height: 1.3 !important;
+  font-size: clamp(1.05rem, 3.8vw, 1.55rem) !important;
+  margin: 0.25rem 0 0.5rem !important;
+}
+
+body.student-live-fullscreen #student-live-question > div:first-child img {
+  max-height: clamp(110px, 24vh, 220px) !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  margin: 0.35rem auto !important;
+  animation: qvFadeScale 0.45s ease both;
+}
+
+body.student-live-fullscreen #student-live-question .qe-choices-grid {
+  flex: 0 0 auto !important;
+  align-content: start !important;
+}
+
+/* ---------- 3. Animated Fantasy Environment ---------- */
+.qv-light-rays {
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 0;
+  background: conic-gradient(
+    from 0deg at 50% 42%,
+    transparent 0deg,
+    rgba(255, 217, 74, 0.05) 14deg,
+    transparent 28deg,
+    rgba(72, 229, 255, 0.05) 52deg,
+    transparent 68deg,
+    rgba(169, 139, 255, 0.06) 110deg,
+    transparent 130deg,
+    rgba(255, 217, 74, 0.04) 200deg,
+    transparent 230deg
+  );
+  animation: qvSlowSpin 60s linear infinite;
+}
+
+.qv-floating-assets {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.qv-float-crystal {
+  position: absolute;
+  width: clamp(32px, 4.5vw, 64px);
+  opacity: 0.38;
+  filter: drop-shadow(0 0 14px rgba(72, 229, 255, 0.5));
+  animation: qvFloatY 7s ease-in-out infinite;
+}
+.qv-float-crystal.c-left  { left: 2.5%; top: 28%; animation-delay: 0s; }
+.qv-float-crystal.c-right { right: 3%; top: 55%; animation-delay: -2.8s; width: clamp(26px, 3.8vw, 52px); }
+
+.qv-hero-mascots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(0.75rem, 3vw, 2.2rem);
+  margin: 0.65rem auto 0.2rem;
+}
+
+.qv-mascot {
+  width: clamp(54px, 7.5vw, 96px);
+  height: auto;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.4));
+  animation: qvMascotBob 3.6s ease-in-out infinite;
+  transition: transform 0.25s ease;
+}
+.qv-mascot.m2 { animation-delay: -1.2s; }
+.qv-mascot.m3 { animation-delay: -2.4s; }
+.qv-mascot:hover { transform: scale(1.14) rotate(-4deg); }
+
+.qv-crown-badge {
+  width: clamp(46px, 6vw, 76px);
+  display: block;
+  margin: 0 auto 0.2rem;
+  filter: drop-shadow(0 0 14px rgba(255, 217, 74, 0.65));
+  animation: qvFloatY 3.2s ease-in-out infinite;
+}
+
+/* ---------- 4. Interactive Buttons with Magical Light Sweep ---------- */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease !important;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-22deg);
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  animation: qvLightSweep 0.65s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.06);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.96);
+}
+
+/* ---------- 5. Cards, Tabs & Sequential Reveals ---------- */
+.arena-card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.tab-panel:not(.hidden) {
+  animation: qvPanelEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dash-tab {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease !important;
+}
+.dash-tab:hover { transform: translateY(-3px); }
+.dash-tab.active {
+  box-shadow: 0 0 22px rgba(255, 217, 74, 0.45);
+}
+
+.live-choice-card,
+.student-choice-btn {
+  animation: qvChoicePop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.live-choice-card:nth-child(2), .student-choice-btn:nth-child(2) { animation-delay: 0.06s; }
+.live-choice-card:nth-child(3), .student-choice-btn:nth-child(3) { animation-delay: 0.12s; }
+.live-choice-card:nth-child(4), .student-choice-btn:nth-child(4) { animation-delay: 0.18s; }
+
+.correct-burst {
+  animation: qvCorrectPulse 0.9s ease infinite alternate !important;
+  box-shadow: 0 0 32px rgba(56, 242, 162, 0.75) !important;
+  border-color: #38f2a2 !important;
+}
+
+.timer-urgent {
+  animation: qvTimerShake 0.45s ease-in-out infinite alternate !important;
+  color: #ff6b8b !important;
+  border-color: #ff6b8b !important;
+}
+
+/* ---------- 6. Scoring, Leaderboard & Podium Animations ---------- */
+.race-row {
+  transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+.race-row.leveled-up {
+  animation: qvLevelGlow 0.9s ease;
+}
+
+.qv-podium-slot {
+  animation: qvPodiumRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.qv-podium-slot.rank-1 { animation-delay: 0.25s; }
+.qv-podium-slot.rank-2 { animation-delay: 0.1s; }
+.qv-podium-slot.rank-3 { animation-delay: 0.4s; }
+
+.qv-award-card {
+  animation: qvFadeScale 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.qv-award-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 26px rgba(255, 217, 74, 0.32);
+}
+
+/* ---------- 7. Audio / Calm Mode Panel ---------- */
+.qv-audio-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.qv-audio-slider {
+  width: 68px;
+  accent-color: #ffd94a;
+  cursor: pointer;
+}
+
+/* ---------- 8. Keyframes ---------- */
+@keyframes qvSlowSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes qvFloatY {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-12px); }
+}
+@keyframes qvMascotBob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-9px) scale(1.03); }
+}
+@keyframes qvLightSweep {
+  from { left: -120%; }
+  to   { left: 160%; }
+}
+@keyframes qvPanelEnter {
+  from { opacity: 0; transform: translateY(14px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes qvChoicePop {
+  from { opacity: 0; transform: translateY(12px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes qvFadeScale {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes qvCorrectPulse {
+  from { transform: scale(1); }
+  to   { transform: scale(1.03); }
+}
+@keyframes qvTimerShake {
+  from { transform: scale(1) rotate(-2deg); }
+  to   { transform: scale(1.08) rotate(2deg); }
+}
+@keyframes qvLevelGlow {
+  0%   { box-shadow: 0 0 0 rgba(255, 217, 74, 0); }
+  50%  { box-shadow: 0 0 26px rgba(255, 217, 74, 0.8); transform: scale(1.03); }
+  100% { box-shadow: 0 0 0 rgba(255, 217, 74, 0); }
+}
+@keyframes qvPodiumRise {
+  from { opacity: 0; transform: translateY(36px) scale(0.94); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- 9. Confetti ---------- */
+.confetti-wrap {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  animation: qvConfettiFall linear forwards;
+}
+@keyframes qvConfettiFall {
+  0%   { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(720deg); opacity: 0.25; }
+}
+
+/* ---------- 10. Calm Mode & Reduced Motion ---------- */
+body.calm-mode .qv-light-rays,
+body.calm-mode .qv-float-crystal,
+body.calm-mode .qv-mascot,
+body.calm-mode .qv-crown-badge,
+body.calm-mode .live-choice-card,
+body.calm-mode .student-choice-btn,
+body.calm-mode .btn::after {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

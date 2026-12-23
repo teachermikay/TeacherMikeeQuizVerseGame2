@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="un" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E7D9FF"/>
+    </linearGradient>
+  </defs>
+  <polygon points="60,8 68,40 52,40" fill="#FFD94A" stroke="#FFF6C2" stroke-width="2"/>
+  <path d="M36 44C26 30 34 22 46 34Z" fill="#FF6BD6"/>
+  <path d="M84 44C94 30 86 22 74 34Z" fill="#48E5FF"/>
+  <circle cx="60" cy="70" r="33" fill="url(#un)" stroke="#D4BFFF" stroke-width="3"/>
+  <circle cx="48" cy="66" r="5.5" fill="#2A1659"/>
+  <circle cx="72" cy="66" r="5.5" fill="#2A1659"/>
+  <circle cx="46.5" cy="64" r="2" fill="#FFFFFF"/>
+  <circle cx="70.5" cy="64" r="2" fill="#FFFFFF"/>
+  <ellipse cx="42" cy="78" rx="6" ry="3.5" fill="#FF9CE3" opacity="0.65"/>
+  <ellipse cx="78" cy="78" rx="6" ry="3.5" fill="#FF9CE3" opacity="0.65"/>
+  <path d="M54 80Q60 86 66 80" stroke="#2A1659" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>

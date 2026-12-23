@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A98BFF"/>
+      <stop offset="100%" stop-color="#5B2CE0"/>
+    </linearGradient>
+  </defs>
+  <path d="M26 42L12 18L36 28Z" fill="#FFD94A"/>
+  <path d="M94 42L108 18L84 28Z" fill="#FFD94A"/>
+  <path d="M18 68C10 56 12 42 26 44L32 62Z" fill="#48E5FF" opacity="0.85"/>
+  <path d="M102 68C110 56 108 42 94 44L88 62Z" fill="#48E5FF" opacity="0.85"/>
+  <circle cx="60" cy="66" r="36" fill="url(#dg)" stroke="#E3D9FF" stroke-width="3"/>
+  <ellipse cx="60" cy="78" rx="22" ry="18" fill="#D4FBFF" opacity="0.9"/>
+  <circle cx="46" cy="58" r="7" fill="#1A0D3D"/>
+  <circle cx="74" cy="58" r="7" fill="#1A0D3D"/>
+  <circle cx="44" cy="55" r="2.5" fill="#FFFFFF"/>
+  <circle cx="72" cy="55" r="2.5" fill="#FFFFFF"/>
+  <path d="M52 72Q60 80 68 72" stroke="#1A0D3D" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <polygon points="60,26 65,36 55,36" fill="#FFD94A"/>
+</svg>
